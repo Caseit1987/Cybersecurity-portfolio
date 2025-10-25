@@ -1,0 +1,18 @@
+# Windows Security Assessment - Command Evidence
+# Assessor: Justin Schomer
+
+$ nmap -sn 10.1.10.0/24
+# Results: 41 active devices discovered
+
+$ ping 10.1.10.170
+# Results: 85/85 packets successful
+
+$ nmap --script smb2-security-mode -p 445 10.1.10.170
+| smb2-security-mode:
+|   3.1.1:
+|_    Message signing enabled but not required
+
+$ rpcclient -U "" -N 10.1.10.170 -c "srvinfo"
+Cannot connect to server.  Error was NT_STATUS_ACCESS_DENIED
+
+# Full assessment evidence available in complete portfolio
